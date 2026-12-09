@@ -106,15 +106,17 @@ def fetch():
 def send(items):
     blocks = []
     for it in items:
-      img = f'<img src="{it["img"]}" style="max-width:100%;border-radius:8px;margin:6px 0;">' if it["img"] else ""
-blocks.append(
-    f'<div style="margin-bottom:20px;border-bottom:1px solid #eee;padding-bottom:12px;">'
-    f'<p style="font-size:12px;color:#888;margin:0;">{it["src"]}</p >'
-    f'{img}'
-    f'<p style="font-size:16px;font-weight:bold;margin:6px 0;">'
-    f'<a href=" "link"]}" style="color:#1a73e8;text-decoration:none;">{it["title"]}</a >'
-    f'</p ></div>'
-)
+        img = ""
+        if it["img"]:
+            img = '< img src="' + it["img"] + '" style="max-width:100%;border-radius:8px;margin:6px 0;">'
+        
+        block = '<div style="margin-bottom:20px;border-bottom:1px solid #eee;padding-bottom:12px;">'
+        block = block + '<p style="font-size:12px;color:#888;margin:0;">' + it["src"] + '</p >'
+        block = block + img
+        block = block + '<p style="font-size:16px;font-weight:bold;margin:6px 0;">'
+        block = block + '<a href="' + it["link"] + '" style="color:#1a73e8;text-decoration:none;">' + it["title"] + '</a >'
+        block = block + '</p ></div>'
+        blocks.append(block)
 
     content = "".join(blocks)
     if len(content) > 18000:
